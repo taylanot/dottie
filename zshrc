@@ -92,7 +92,7 @@ function agy() {
     esac
   done
 
-  local podman_cmd=(podman run --rm -it)
+  local podman_cmd=(podman run --rm -it -e TERM=$TERM -e COLORTERM=$COLORTERM)
   podman_cmd+=(--secret gemini_key,type=env,target=GEMINI_API_KEY)
   podman_cmd+=(-v "$(pwd):/home/agent/workspace")
 
